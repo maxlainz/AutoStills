@@ -1,11 +1,19 @@
-# D12: PRs semanales para actualizar las actions de la CI y las dependencias de uv; pasan por la misma CI.
+# Política de actualizaciones (2026-12-03): todo a la última, a diario, con automerge si la CI pasa.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
+    open-pull-requests-limit: 20
+    groups:
+      github-actions:
+        patterns: ["*"]
   - package-ecosystem: uv
-    directory: /
+    directories: ["**/*"]
     schedule:
-      interval: weekly
+      interval: daily
+    open-pull-requests-limit: 20
+    groups:
+      uv:
+        patterns: ["*"]
